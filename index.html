@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarbonWise AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <p class="badge">SDG 13 · Climate Action</p>
+        <h1>CarbonWise AI</h1>
+        <p class="subtitle">
+          Track your carbon footprint and get smart suggestions to reduce emissions.
+        </p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Carbon Footprint Tracker</h2>
+        <p class="muted">Enter your daily habits. The app will estimate your monthly CO₂ footprint.</p>
+
+        <div class="form-grid">
+          <label>
+            Car travel (km/day)
+            <input id="carKm" type="number" min="0" step="0.1" value="5" />
+          </label>
+
+          <label>
+            Bus / Metro travel (km/day)
+            <input id="busKm" type="number" min="0" step="0.1" value="3" />
+          </label>
+
+          <label>
+            Electricity use (kWh/day)
+            <input id="electricity" type="number" min="0" step="0.1" value="8" />
+          </label>
+
+          <label>
+            Meat meals per week
+            <input id="meatMeals" type="number" min="0" step="1" value="4" />
+          </label>
+
+          <label>
+            Waste bags per week
+            <input id="wasteBags" type="number" min="0" step="1" value="2" />
+          </label>
+        </div>
+
+        <button id="calculateBtn">Calculate Footprint</button>
+
+        <div class="result-box">
+          <div>
+            <p class="result-label">Estimated Monthly Emissions</p>
+            <h3 id="totalEmission">0 kg CO₂e</h3>
+          </div>
+          <div>
+            <p class="result-label">Climate Score</p>
+            <h3 id="rating">—</h3>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Emission level</span>
+            <span id="levelText">Normal</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>AI Suggestions</h2>
+        <ul id="suggestions" class="tips"></ul>
+      </section>
+
+      <section class="card full-width">
+        <h2>Climate Assistant</h2>
+        <p class="muted">Ask simple questions about carbon footprint, travel, electricity, food, or waste.</p>
+
+        <div id="chatBox" class="chat-box"></div>
+
+        <div class="quick-actions">
+          <button class="chip" data-msg="How can I reduce carbon emissions from travel?">Travel tips</button>
+          <button class="chip" data-msg="How do I save electricity?">Electricity tips</button>
+          <button class="chip" data-msg="How can I reduce food emissions?">Food tips</button>
+          <button class="chip" data-msg="How should I manage waste?">Waste tips</button>
+        </div>
+
+        <div class="chat-input">
+          <input id="userInput" type="text" placeholder="Type your question..." />
+          <button id="sendBtn">Send</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Prototype built for SDG 13: Climate Action</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
